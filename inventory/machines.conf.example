@@ -1,0 +1,9 @@
+# Скопировать в корень репозитория как machines.conf и заполнить.
+# machines.conf в .gitignore — пароли в git не попадают.
+#
+#   cp inventory/machines.conf.example machines.conf
+
+MAC_HOST=192.168.1.10
+MAC_USER=пользователь
+MAC_PASS=пароль
+MAC_PORT=22

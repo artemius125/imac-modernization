@@ -1,0 +1,31 @@
+# Шаблон. Рабочий ssh_host.conf генерируется из него скриптами
+# (scripts/lib/common.sh) и лежит в .gitignore.
+#
+# Плейсхолдеры: @HOST@ @USER@ @PORT@ @KNOWN_HOSTS@
+# Разбор каждой строки — docs/02-подключение-с-linux.md
+
+Host oldmac
+  HostName @HOST@
+  User @USER@
+  Port @PORT@
+
+  # OpenSSH 5.2 предлагает host-key только ssh-rsa/ssh-dss.
+  # ssh-dss в OpenSSH 10 вырезан — упоминать его нельзя, конфиг не разберётся.
+  HostKeyAlgorithms +ssh-rsa
+  PubkeyAcceptedAlgorithms +ssh-rsa
+
+  KexAlgorithms +diffie-hellman-group-exchange-sha1,diffie-hellman-group14-sha1,diffie-hellman-group1-sha1
+  Ciphers +aes128-cbc,3des-cbc,aes256-cbc
+  MACs +hmac-sha1,hmac-md5
+
+  # Ключ хоста 2009 года короче нынешнего минимума в 2048 бит.
+  RequiredRSASize 1024
+
+  # На 10.6 аутентификация по паролю; ключи не предлагаем, чтобы не ловить
+  # лишние отказы и не упираться в лимит попыток.
+  PubkeyAuthentication no
+  PreferredAuthentications password,keyboard-interactive
+
+  StrictHostKeyChecking no
+  UserKnownHostsFile @KNOWN_HOSTS@
+  ConnectTimeout 15

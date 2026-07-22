@@ -1,0 +1,22 @@
+# Дистрибутивы. Гигабайты, часть из них — проприетарные образы Apple.
+# Что качать и откуда — в payload/README.md, суммы в payload/CHECKSUMS.md.
+payload/**
+!payload/README.md
+!payload/CHECKSUMS.md
+
+# Рабочие конфиги генерируются из .example и содержат адреса/логины машин.
+ssh/*.conf
+!ssh/*.conf.example
+ssh/openssl_legacy.cnf
+ssh/known_hosts*
+ssh/legacy-policy.config
+
+# Инвентарь конкретных машин с паролями держим вне репозитория.
+inventory/*.local.md
+machines.conf
+*.local
+
+# Мусор
+.DS_Store
+*.log
+*.bak
