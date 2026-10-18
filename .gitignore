@@ -21,6 +21,6 @@ machines.conf
 *.log
 *.bak
 
-# Local files preserved separately in workstation-local-backup
+# Local files and build artifacts
 /ssh/id_oldmac
 /ssh/id_oldmac.pub
