@@ -20,3 +20,7 @@ machines.conf
 .DS_Store
 *.log
 *.bak
+
+# Local files preserved separately in workstation-local-backup
+/ssh/id_oldmac
+/ssh/id_oldmac.pub
